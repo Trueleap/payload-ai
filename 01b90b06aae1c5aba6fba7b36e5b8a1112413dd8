@@ -1,0 +1,25 @@
+src/ui/Compose/hooks/useGenerate.ts
+  e3ca863cf014c40b 36-37,139,159
+src/ui/Compose/Compose.tsx
+  e3ca863cf014c40b 8,37-38,146-148,150-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.1",
+  "base_commit_sha": "01b90b06aae1c5aba6fba7b36e5b8a1112413dd8",
+  "prompts": {
+    "e3ca863cf014c40b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_3b9d0f75effe2Ef4KXwR8zUUsf",
+        "model": "anthropic/claude-opus-4-6"
+      },
+      "human_author": "Bikash Phukan <bphkns@gmail.com>",
+      "messages": [],
+      "total_additions": 15,
+      "total_deletions": 8,
+      "accepted_lines": 14,
+      "overriden_lines": 0
+    }
+  }
+}
