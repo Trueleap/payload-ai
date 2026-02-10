@@ -1,4 +1,8 @@
-import ajvModule from 'ajv'
+/**
+ * CF Workers-compatible replacement for AJV schema validator.
+ * Uses @cfworker/json-schema which interprets schemas without eval/new Function.
+ */
+import { Validator } from '@cfworker/json-schema'
 
 export const editorSchemaValidator = (schema: unknown) => {
   const modifiedSchema = JSON.parse(JSON.stringify(schema), function (key: string, value: any) {
@@ -27,8 +31,11 @@ export const editorSchemaValidator = (schema: unknown) => {
     return value
   })
 
-  const Ajv = ajvModule.default
-  const ajv = new Ajv()
+  const validator = new Validator(modifiedSchema, '7')
 
-  return ajv.compile(modifiedSchema)
+  // Return a function compatible with AJV's compiled validate(data) => boolean
+  return (data: unknown) => {
+    const result = validator.validate(data)
+    return result.valid
+  }
 }
